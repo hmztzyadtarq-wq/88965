@@ -15,7 +15,11 @@ service cloud.firestore {
         && (request.resource.data.likes - resource.data.get('likes', 0)) in [1, -1];
     }
     match /settings/{id} { allow read: if true; allow write: if isAdmin(); }
-    match /orders/{id} { allow create: if true; allow read, update, delete: if isAdmin(); }
+    match /orders/{id} {
+      allow create: if !('userId' in request.resource.data) || isMe(request.resource.data.userId);
+      allow read: if isAdmin() || (request.auth != null && resource.data.userId == request.auth.uid);
+      allow update, delete: if isAdmin();
+    }
     match /users/{uid} {
       allow read: if isMe(uid) || isAdmin();
       allow create, update: if isMe(uid);
@@ -25,6 +29,9 @@ service cloud.firestore {
       allow read, delete: if isAdmin() || (request.auth != null && resource.data.userId == request.auth.uid);
     }
     match /loyalty/{uid} { allow read: if isMe(uid) || isAdmin(); allow write: if isAdmin(); }
-    match /loyalty_log/{id} { allow read, write: if isAdmin(); }
+    match /loyalty_log/{id} {
+      allow read: if isAdmin() || (request.auth != null && resource.data.uid == request.auth.uid);
+      allow write: if isAdmin();
+    }
   }
 }
