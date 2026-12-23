@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ProTech | بيع وصيانة ماكينات الطباعة وتوريد الأحبار</title>
-<meta name="theme-color" content="#F8F4EE">
+<meta name="theme-color" content="#FAFAF7">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1800,6 +1800,7 @@ header{ position:sticky; top:12px; margin:12px auto 0; width:calc(100% - 24px); 
           <button class="hero-nav hero-next" id="heroNext" aria-label="التالي" type="button"><i class="fa-solid fa-chevron-left"></i></button>
           <div class="hero-slide-controls" id="heroDots"></div>
         </section>
+        <script>try{var u=localStorage.getItem('ptHero'),h=document.querySelector('#heroSlides .hero-slide');if(u&&h)h.style.backgroundImage='url("'+u.replace(/"/g,'%22')+'")'}catch(e){}</script>
       </div>
       <div class="h2-chip c1"><i class="fa-solid fa-shield-halved"></i><div><b>ضمان حقيقي</b><small>على كل الماكينات والقطع</small></div></div>
       <div class="h2-chip c2"><i class="fa-solid fa-headset"></i><div><b>دعم 24 ساعة</b><small>مهندسين معتمدين</small></div></div>
@@ -2208,6 +2209,7 @@ const ADMIN_EMAILS = ["hmztzyadtarq@gmail.com"];
 
 if (!firebase.apps.length) { firebase.initializeApp(firebaseConfig); }
 const db = firebase.firestore();
+try { db.enablePersistence({ synchronizeTabs: true }).catch(() => {}); } catch (e) {}
 const auth = (typeof firebase.auth === 'function') ? firebase.auth() : null;
 const storage = (typeof firebase.storage === 'function') ? firebase.storage() : null;
 
@@ -2846,6 +2848,7 @@ function renderHeroSlider() {
   const sig = items.map((i) => (i.video ? 'v:' : 'i:') + i.url).join('|') + '@' + heroMs();
   if (sig === heroSig) return;
   heroSig = sig; heroItems = items;
+  if (sorted.length && !items[0].video) { try { localStorage.setItem('ptHero', items[0].url); } catch (e) {} }
   items.forEach((i) => { if (!i.video) { const im = new Image(); im.src = i.url; } });   // تحميل مسبق للصور
   $('heroSlides').innerHTML = items.map((i) => i.video
     ? `<div class="hero-slide"><video muted playsinline webkit-playsinline preload="auto" ${items.length === 1 ? 'loop' : ''} src="${esc(i.url)}"></video></div>`
@@ -3861,7 +3864,7 @@ function pauseOtherWorks(cur) {
 @media(max-width:720px){.pt-gate{grid-template-columns:1fr}.pt-side{padding:22px}.pt-side h2{font-size:24px;margin:8px 0 0}.pt-side ol{display:none}.pt-main{padding:24px 20px}}
 </style>
 <style id="formal">
-:root,[data-theme="dark"]{--paper:#FAFAF8;--paper-2:#FFFDF9;--charcoal:#1E2A32;--muted:#5B6472;--line:#E3E7ED;--ink-navy:#3B2A20;--ink-navy-2:#4E382A;--key:#3B2A20;--cyan:#7A5236;--magenta:#7A5236;--yellow:#7A5236;--brass:#7A5236;--brass-2:#D9B995;--gold-grad:linear-gradient(#7A5236,#7A5236);--bd:#3B2A20;--radius:16px;--radius-sm:12px;--shadow:0 16px 40px -24px rgba(15,33,66,.3);--shadow-sm:0 1px 3px rgba(15,33,66,.08)}
+:root,[data-theme="dark"]{--paper:#FAFAF8;--paper-2:#FFFFFF;--charcoal:#1E2A32;--muted:#5B6472;--line:#E3E7ED;--ink-navy:#1C2723;--ink-navy-2:#284038;--key:#1C2723;--cyan:#1E5B48;--magenta:#1E5B48;--yellow:#1E5B48;--brass:#1E5B48;--brass-2:#8FCBB4;--gold-grad:linear-gradient(#1E5B48,#1E5B48);--bd:#1C2723;--radius:16px;--radius-sm:12px;--shadow:0 16px 40px -24px rgba(15,33,66,.3);--shadow-sm:0 1px 3px rgba(15,33,66,.08)}
 [data-theme="dark"]{--paper:#0C1424;--paper-2:#131E33;--charcoal:#EDF1F7;--muted:#9AA6B8;--line:#233250;--cyan:#6D9BE6;--brass:#6D9BE6}
 body{background:var(--paper)}
 body::before,#fxLoader,#fxProg,.fx-cursor,.fx-orbs,.fx-dots,.fx-scan,.fx-reg,.fx-marquee,.h2-cmyk,.h2-chip,.bt-bg,.bt-no{display:none!important}
@@ -3873,12 +3876,12 @@ header{background:var(--paper-2)!important;margin:0!important;top:0!important;wi
 .btn{box-shadow:none!important}
 .btn-primary,.cart-trigger-btn{background:var(--ink-navy)!important;color:#fff!important;border:1px solid var(--ink-navy)!important}
 /* واجهة الرئيسية */
-#view-home .fx-hero,#view-home .h2-hero,.fx-hero{background:#3B2A20!important;min-height:0!important}
+#view-home .fx-hero,#view-home .h2-hero,.fx-hero{background:#1C2723!important;min-height:0!important}
 .fx-hero::before,.fx-hero::after,.h2-stage::before,.h2-stage::after{display:none!important}
 .fx-h1{font-size:clamp(30px,4.2vw,52px)!important;line-height:1.35!important}
-.fx-h1 .w.gold>span{background:none!important;-webkit-text-fill-color:#D9B995!important;color:#D9B995!important}
-.fx-kicker{color:#D9B995!important;letter-spacing:0!important}
-.fx-hero .btn-primary{background:#fff!important;color:#3B2A20!important;border-color:#fff!important}
+.fx-h1 .w.gold>span{background:none!important;-webkit-text-fill-color:#8FCBB4!important;color:#8FCBB4!important}
+.fx-kicker{color:#8FCBB4!important;letter-spacing:0!important}
+.fx-hero .btn-primary{background:#fff!important;color:#1C2723!important;border-color:#fff!important}
 .fx-hero .btn-ghost{border:1px solid rgba(255,255,255,.45)!important;color:#fff!important;background:none!important}
 .h2-frame{padding:0!important;background:none!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:12px!important;transform:none!important;box-shadow:0 30px 60px -30px #000!important}
 .h2-frame .hero{border-radius:12px!important}
@@ -3891,12 +3894,12 @@ header{background:var(--paper-2)!important;margin:0!important;top:0!important;wi
 .eyebrow{letter-spacing:0!important}
 /* فورم الدخول */
 .pt-gate,.pt-ask{border-radius:12px}
-.pt-side,.pt-hero{background:#3B2A20;border-bottom-color:#7A5236}
-.pt-brand span,.pt-balance b{color:#D9B995}.pt-bar i{background:#D9B995}
+.pt-side,.pt-hero{background:#1C2723;border-bottom-color:#1E5B48}
+.pt-brand span,.pt-balance b{color:#8FCBB4}.pt-bar i{background:#8FCBB4}
 .pt-primary{background:var(--ink-navy);border-radius:8px}
 .pt-guest,.pt-tabs,.pt-tabs button,#ptForm input,.pt-card{border-radius:8px}
-#ptForm input:focus{border-color:#7A5236;box-shadow:0 0 0 3px rgba(122,82,54,.18)}
-.fx-cta .btn-primary{background:#fff!important;color:#3B2A20!important;border-color:#fff!important}
+#ptForm input:focus{border-color:#1E5B48;box-shadow:0 0 0 3px rgba(30,91,72,.18)}
+.fx-cta .btn-primary{background:#fff!important;color:#1C2723!important;border-color:#fff!important}
 .h2-trust>*{border-radius:6px!important;border-color:rgba(255,255,255,.2)!important}
 #view-home>:first-child{border-radius:0!important}
 </style>
@@ -3921,11 +3924,11 @@ header{background:var(--paper-2)!important;margin:0!important;top:0!important;wi
 #view-home .bento{display:grid!important;grid-template-columns:repeat(4,1fr)!important;grid-template-rows:auto!important;grid-template-areas:none!important;gap:14px!important}
 #view-home .bento .bt{grid-area:auto!important;min-height:180px!important;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
 #view-home .bento .bt h3{font-size:22px!important}
-#view-home .cta-band{background:#3B2A20!important;border-radius:20px!important}
+#view-home .cta-band{background:#1C2723!important;border-radius:20px!important}
 #view-home .cta-band::before{display:none!important}
 #view-home .cta-band h2{font-size:30px!important}
 @media(max-width:720px){#view-home .bento{grid-template-columns:1fr 1fr!important}#view-home .bento .bt{min-height:150px!important;padding:16px!important}}
-#view-home .cta-band .btn-primary{background:#fff!important;color:#3B2A20!important;border-color:#fff!important}
+#view-home .cta-band .btn-primary{background:#fff!important;color:#1C2723!important;border-color:#fff!important}
 </style>
 <script>
 (() => {
@@ -4075,8 +4078,8 @@ function ptFill() {
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style id="soft-theme">
 /* ===== ستايل هادي ومرتب (احذف البلوك ده للرجوع للشكل القديم) ===== */
-:root,[data-theme="dark"]{--paper:#F8F4EE;--paper-2:#FFFDF9;--charcoal:#3B2A20;--muted:#75655A;--line:#E9DFD2;--ink-navy:#7A5236;--ink-navy-2:#5E3D27;--key:#3B2A20;--cyan:#7A5236;--magenta:#7A5236;--yellow:#7A5236;--brass:#7A5236;--brass-2:#7A5236;--gold-grad:linear-gradient(#7A5236,#7A5236);--font-display:'IBM Plex Sans Arabic',sans-serif;--font-body:'IBM Plex Sans Arabic',sans-serif;--font-mono:'IBM Plex Sans Arabic',sans-serif;--shadow:0 14px 34px -22px rgba(59,42,32,.25);--shadow-sm:0 1px 2px rgba(59,42,32,.05)}
-[data-theme="dark"]{--paper:#1C1511;--paper-2:#271E18;--charcoal:#F5EDE3;--muted:#B9A898;--line:#3D3027;--cyan:#D9B995;--brass:#D9B995;--brass-2:#D9B995}
+:root,[data-theme="dark"]{--paper:#FAFAF7;--paper-2:#FFFFFF;--charcoal:#1C2723;--muted:#55635D;--line:#E3E7E2;--ink-navy:#1E5B48;--ink-navy-2:#154235;--key:#1C2723;--cyan:#1E5B48;--magenta:#1E5B48;--yellow:#1E5B48;--brass:#1E5B48;--brass-2:#1E5B48;--gold-grad:linear-gradient(#1E5B48,#1E5B48);--font-display:'IBM Plex Sans Arabic',sans-serif;--font-body:'IBM Plex Sans Arabic',sans-serif;--font-mono:'IBM Plex Sans Arabic',sans-serif;--shadow:0 14px 34px -22px rgba(28,39,35,.25);--shadow-sm:0 1px 2px rgba(28,39,35,.05)}
+[data-theme="dark"]{--paper:#101614;--paper-2:#19221F;--charcoal:#EEF3F0;--muted:#A5B3AD;--line:#2C3A35;--cyan:#8FCBB4;--brass:#8FCBB4;--brass-2:#8FCBB4}
 body,h1,h2,h3,h4,button,input,select,textarea{font-family:'IBM Plex Sans Arabic',sans-serif!important}
 /* أول الصفحة: عنوان + ثقة + صور */
 #view-home>.h2{display:flex!important;flex-direction:column;align-items:center;gap:28px;margin:0 auto!important;padding:44px 20px 0!important;max-width:1180px;min-height:0!important;background:none!important}
@@ -4088,7 +4091,7 @@ body,h1,h2,h3,h4,button,input,select,textarea{font-family:'IBM Plex Sans Arabic'
 .fx-h1 *{color:var(--charcoal)!important;-webkit-text-fill-color:currentColor!important;background:none!important}
 .h2 .fx-sub{color:var(--muted)!important;margin:0}
 .fx-cta{justify-content:center}
-.h2 .fx-cta .btn-primary{background:#7A5236!important;border-color:#7A5236!important;color:#fff!important}
+.h2 .fx-cta .btn-primary{background:#1E5B48!important;border-color:#1E5B48!important;color:#fff!important}
 .h2 .fx-cta .btn-ghost{background:var(--paper-2)!important;border:1px solid var(--line)!important;color:var(--charcoal)!important}
 .h2 .h2-trust{justify-content:center}
 .h2 .h2-trust>li{background:none!important;border:0!important;color:var(--muted)!important;padding:4px 10px}
@@ -4109,10 +4112,26 @@ body,h1,h2,h3,h4,button,input,select,textarea{font-family:'IBM Plex Sans Arabic'
 #view-home .section{padding-block:48px!important}
 .bt{border:1px solid var(--line)!important;box-shadow:var(--shadow-sm)!important}
 .bt:hover{border-color:var(--cyan)!important}
-.pt-side,.pt-hero{background:#3B2A20;border-bottom-color:#7A5236}
-.pt-brand span,.pt-balance b{color:#D9B995}.pt-bar i{background:#D9B995}
+.pt-side,.pt-hero{background:#1C2723;border-bottom-color:#1E5B48}
+.pt-brand span,.pt-balance b{color:#8FCBB4}.pt-bar i{background:#8FCBB4}
 #view-home .btn-outline-dark{border-color:var(--cyan)!important;color:var(--cyan)!important}
 #view-home .btn-outline-dark:hover{background:var(--cyan)!important;color:var(--paper)!important}
+/* خط أكبر وترتيب */
+body{font-size:17px;line-height:1.75}
+.nav-btn,.btn{font-size:16px!important}
+#view-home .section-head{text-align:center;margin-bottom:28px}
+#view-home .section-head h2{font-size:clamp(26px,3.4vw,36px)!important}
+.h2 .fx-sub{font-size:18px!important}
+.h2 .h2-trust>li{font-size:16px!important}
+.bt h3{font-size:21px!important}.bt p,.quick-go{font-size:15.5px!important}
+.ink-card h3,.ink-card h4,.product-card h3,.product-card h4{font-size:17px!important}
+.ink-card p,.product-card p,footer p,footer a,footer li{font-size:15px!important}
+/* الأرقام في سطر أفقي واحد حتى على الموبايل */
+#view-home>.h2-stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.h2-stats .stat-box{border:0!important;border-inline-start:1px solid var(--line)!important}
+.h2-stats .stat-box:first-child{border-inline-start:0!important}
+.h2-stats p{font-size:14px!important;line-height:1.5}
+@media (max-width:760px){#view-home>.h2-stats{margin-inline:10px;padding:2px}.h2-stats .stat-box{padding:12px 3px!important}.h2-stats h3{font-size:21px!important}.h2-stats p{font-size:12px!important}}
 </style>
 </body>
 </html>
